@@ -1,0 +1,18 @@
+Each API call is a HTTP request, either GET for most data retrieval requests or POST for anything that can write/change any data.
+
+The structure of the request is that the URL will contain everything needed to determine the operation you want to make or data to retrieve, and the request body will contain any parameters necessary (if applicable). I.e., every operation (message retrieval, statistics, campaign information retrieval) will have it's own URL.
+
+The URL also contains your API key and the API version you want to use. The API key will be provided to you but the API version is the same for everyone. Currently, the latest version (and the version specified in examples) is 1.0. The version number is included in the request to maintain compatibility, should any backwards-incompatible changes be introduced into the API.
+
+The basic URL structure is:
+
+    https://premium.sales.lv/API:[VERSION]/Key:[KEY]/[SECTION]:[OPERATION]
+
+* [VERSION] is always 1.0 for everything described here.
+* [KEY] is your API key, we'll use 1234567890abcdef in the examples but obviously it isn't a real key
+* [SECTION] is the general part of the data you want to operate on, for example, `Messages` for SMS messages, `Info` for general information, `Statistics` for campaign statistics, etc.
+* [OPERATION] is the name of the command you're issuing (for example, `Get` or `Add` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
+
+So, an example request URL could be:
+
+    https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Info:Get
