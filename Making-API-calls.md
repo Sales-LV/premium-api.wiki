@@ -26,6 +26,19 @@ For example, if an API request like the one above will have an incorrect API key
 
     {"ErrNo":1,"Error":"'API Key \"1234567890abcdef\" not authorized for IP address \"127.0.0.1\" and campaign \"demo\""}
 
+### Possible error codes:
+
+These are common error codes that could be returned for any API call. Some other operation-specific errors might be encountered too but those are described in their respective pages.
+
+* 0 - ERROR_NONE: Successful API call, no error encountered
+* 1 - ERROR_UNAUTHORIZED: Either the API key was not recognized or this API key is not allowed with the specified campaign code or IP address you're using
+* 2 - ERROR_INVALID_RESPONSE: An invalid response was received from Premium. Check if the API call was correct and the HTTP request was well-formed.
+* 3 - ERROR_EMPTY_RESPONSE: An empty response was received from Premium. Check the same as above.
+* 4 - ERROR_EMPTY_REQUEST: An empty request was received by Premium. Most likely your HTTP request wasn't well-formed.
+* 5 - ERROR_UNKNOWN_COMMAND: You've specified an unknown section or operation in the URL
+* 7 - ERROR_REQUEST: Couldn't make request to Premium. Most likely due to problems with internet connection or Premium system is down
+* 8 - ERROR_CANNOT_MAKE_HTTP_REQUEST: This error is specific to our libraries to indicate that your system does not have any means to make a HTTP request that are necessary for it to work.
+
 PHP example
 --------------------
 
@@ -40,4 +53,4 @@ PHP example
     {
         // Request successful
         print_r($Info);
-    } 
+    }
