@@ -26,7 +26,7 @@ For example, if an API request like the one above will have an incorrect API key
 
     {"ErrNo":1,"Error":"'API Key \"1234567890abcdef\" not authorized for IP address \"127.0.0.1\" and campaign \"demo\""}
 
-With our PHP library
+PHP example
 --------------------
 
     $API = new PremiumAPI('1234567890abcdef', 'demo');
