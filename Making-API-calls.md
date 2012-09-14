@@ -39,6 +39,8 @@ These are common error codes that could be returned for any API call. Some other
 * 7 - ERROR_REQUEST: Couldn't make request to Premium. Most likely due to problems with internet connection or Premium system is down
 * 8 - ERROR_CANNOT_MAKE_HTTP_REQUEST: This error is specific to our libraries to indicate that your system does not have any means to make a HTTP request that are necessary for it to work.
 
+In addition to these error codes, the HTTP status code will indicate an error as well, for example, `401` for unauthorized requests, `404` when no data was found, etc.
+
 PHP example
 --------------------
 
