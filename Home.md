@@ -6,16 +6,17 @@ Once you've signed up for the Premium service, you'll be provided with an API ke
 
 [[Making API calls]]
 --------------------
-This page describes the common information about making any API call
+This page describes the general information about making any API call and common errors.
 
-[[Campaign information]]
-------------------------
-General campaign information
-
-[[Messages]]
+API sections
 ------------
-Message related operations - retrieving and filtering messages and creating new ones.
+The API is contains multiple sections depending on data you want to retrieve or change. They are:
 
-[[Statistics]]
---------------
-Various statistics and aggregates about the campaign.
+### [[General campaign information]]
+General information about the campaign - titles, dates, various other parameters depending on campaign configuration.
+
+### [[Messages]]
+Messages are what Premium is built around - these are SMS messages for SMS campaigns, as well as messages submitted via API from campaign websites. This section lets you create and retrieve message data.
+
+### [[Statistics]]
+Various statistics and aggregate data about the campaign.
