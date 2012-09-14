@@ -4,4 +4,18 @@ This is a simple HTTP API where data is requested or manipulated with HTTP reque
 
 Once you've signed up for the Premium service, you'll be provided with an API key and a campaign code (these will be necessary for making API calls).
 
-1. [[Making API calls]]
+[[Making API calls]]
+--------------------
+This page describes the common information about making any API call
+
+[[Campaign information]]
+------------------------
+General campaign information
+
+[[Messages]]
+------------
+Message related operations - retrieving and filtering messages and creating new ones.
+
+[[Statistics]]
+--------------
+Various statistics and aggregates about the campaign.
