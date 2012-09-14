@@ -41,8 +41,7 @@ These are common error codes that could be returned for any API call. Some other
 
 In addition to these error codes, the HTTP status code will indicate an error as well, for example, `401` for unauthorized requests, `404` when no data was found, etc.
 
-PHP example
---------------------
+### PHP example
 
     $API = new PremiumAPI('1234567890abcdef', 'demo');
     $Info = $API -> Info_Get();
