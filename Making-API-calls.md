@@ -6,13 +6,38 @@ The URL also contains your API key and the API version you want to use. The API 
 
 The basic URL structure is:
 
-    https://premium.sales.lv/API:[VERSION]/Key:[KEY]/[SECTION]:[OPERATION]
+    https://premium.sales.lv/API:[VERSION]/Key:[KEY]/Code:[CAMPAIGN CODE]/[SECTION]:[OPERATION]
 
-* [VERSION] is always 1.0 for everything described here.
-* [KEY] is your API key, we'll use 1234567890abcdef in the examples but obviously it isn't a real key
-* [SECTION] is the general part of the data you want to operate on, for example, `Messages` for SMS messages, `Info` for general information, `Statistics` for campaign statistics, etc.
-* [OPERATION] is the name of the command you're issuing (for example, `Get` or `Add` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
+* _VERSION_ is always 1.0 for everything described here.
+* _KEY_ is your API key, we'll use `1234567890abcdef` in the examples but obviously it isn't a real key.
+* _CAMPAIGN CODE_ is your campaign code, that too will be provided to you. We'll use `demo` in our examples.
+* _SECTION_ is the general part of the data you want to operate on, for example, `Messages` for SMS messages, `Info` for general information, `Statistics` for campaign statistics, etc.
+* _OPERATION_ is the name of the command you're issuing (for example, `Get` or `Add` - it depends on the section). Detailed descriptions are given in the relevant sections' pages.
 
 So, an example request URL could be:
 
-    https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Info:Get
+    https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Info:Get
+
+The response to any correct API request should be a JSON-encoded object. The easiest way to operate with that is to parse it into an associative array.
+
+The resulting data will differ for any successful request, however, unsuccessful requests will contain and element with the key of `ErrNo` containing error number and `Error` with a textual description.
+
+For example, if an API request like the one above will have an incorrect API key, this is what will be returned:
+
+    {"ErrNo":1,"Error":"'API Key \"1234567890abcdef\" not authorized for IP address \"127.0.0.1\" and campaign \"demo\""}
+
+With our PHP library
+--------------------
+
+    $API = new PremiumAPI('1234567890abcdef', 'demo');
+    $Info = $API -> Info_Get();
+    if ($API -> ErrNo)
+    {
+        // Request failed
+        echo 'Error #'.$API -> ErrNo.': '.$API -> Error;
+    }
+    else
+    {
+        // Request successful
+        print_r($Info);
+    } 
