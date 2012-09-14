@@ -6,8 +6,8 @@ The section name for campaign information is `Info` and so far it has only one o
 
 **Get** retrieves general data about the campaign itself.
 
+Example URL: `https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Info:Get`  
 HTTP method: `GET`  
-URL example: `https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Info:Get`  
 No parameters required.
 
 Returns an associative array with campaign data
