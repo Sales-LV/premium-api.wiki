@@ -68,3 +68,10 @@ Outputs:
 ## List
 
 **List** returns a list of messages
+
+Example URL: https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Messages:List
+HTTP method: POST
+Required parameters:
+* `array Filter1` Filtering parameters, JSON-encoded
+* `array Filter2` Filtering parameters, JSON-encoded, optional
+* `int Offset`, optional
