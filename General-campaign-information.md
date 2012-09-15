@@ -36,7 +36,7 @@ Returns an associative array with campaign data
 
 #### Notes:
 
-* Due to local regulations, if the user will be charged for the SMS message, a notification about price must be prepended or appended to the response text. This part of the text is added automatically and does not appear in the response texts given here.
+* Due to local regulations, if the user will be charged for the SMS message, a notification about message price may be prepended or appended to the response text. This part of the text is added automatically and does not appear in the response texts given here.
 
 ### PHP example
 
