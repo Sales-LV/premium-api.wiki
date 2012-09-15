@@ -10,14 +10,14 @@ Example URL: `https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/In
 HTTP method: `GET`  
 No parameters required.
 
-Returns an associative array with campaign data
+Returns an associative array with campaign data:
 * `string Title` Campaign title
 * `int ID` Campaign ID
 * `string Code` Campaign code (for example, for API requests)
 * `string StartTime` Start time (ISO 8601 formatted datetime) or boolean false, if specific start time is not defined
 * `string EndTime` End time (ISO 8601 formatted date) or boolean false, if specific end time is not defined
 * `bool Archive` True/1 indicates that the campaign is archived and inactive
-* `array Variables` List of variables accepted for this campaign (When a campaign is created, it has a fixed SMS structure to facilitate automated parsing, for example, a SMS message to register for a lottery commonly contains first and last names, and a receipt number. In that case the incoming message would look something like `Demo Mary Brown 321/987`.). The same variable names must be used to create and submit new messages via API.
+* `array Variables` List of variables accepted for this campaign (When a campaign is created, it has a fixed SMS structure to facilitate automated parsing, for example, a SMS message to register for a lottery commonly contains first and last names, and a receipt number. In that case the incoming message would look something like `Demo Christine Schmitt 321/987`.). The same variable names must be used to create and submit new messages via API.
 * `array SMS` Associative array with SMS parameters if SMS is enabled for this campaign
     * `string Keyword` SMS keyword (that should be prefixed to the SMS message to recognize as sent to this campaign
     * `int ShortCode` Short code (number for SMS sending, e.g. 1838)
@@ -56,7 +56,7 @@ Outputs:
         [Archive] => 0
         [SMS] => Array
         (
-            [Keyword] => loto
+            [Keyword] => demo
             [ShortCode] => 1838
             [Country] => LV
             [Response] => Array
