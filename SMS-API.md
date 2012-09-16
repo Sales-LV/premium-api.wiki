@@ -67,7 +67,6 @@ After the response text has been sent to the user and the operator has attempted
 * `ID`: SMS identi!er that was speci!ed in the original request (see above)
 * `Status`: [[SMS charge status|SMS charging status]]
 
-￼
-## Additional information
+￼## Additional information
 
 Besides the SMS data exchange between our applications you can also access our application where you can log in and see an overview about all of the received SMS messages as well as detailed reports about each and every one SMS received. The same data can also be retrieved [with this API](https://github.com/Sales-LV/premium-api/wiki/Messages).
