@@ -1,6 +1,6 @@
 SMS messages can have one of these statuses depending on whether it was possible to deliver response message to the end user and charge them for the necessary amount (if it was a premium-priced message):
-    * `Sent`: Response message has been sent to the operator but no information about charging yet.
-    * `Delivered`: Response message has been delivered to the user and they have been charged successfully.
-    * `Failed`: Impossible to deliver response message and the user has not been charged (for example, when the user is out of coverage or has turned off their phone).
-    * `NotCharged`: Not possible to charge the user and the response message has not been delivered (for example, when the user has prohibited premium SMS services to their account or a prepaid card user does not have enough money remaining in their account.
-    * `Other`: Nothing has happened to the SMS message yet. Normally you shouldn't encounter this status at all unless you retrieve message data while the incoming SMS is still being processed.
+* `Sent`: Response message has been sent to the operator but no information about charging yet.
+* `Delivered`: Response message has been delivered to the user and they have been charged successfully.
+* `Failed`: Impossible to deliver response message and the user has not been charged (for example, when the user is out of coverage or has turned off their phone).
+* `NotCharged`: Not possible to charge the user and the response message has not been delivered (for example, when the user has prohibited premium SMS services to their account or a prepaid card user does not have enough money remaining in their account.
+* `Other`: Nothing has happened to the SMS message yet. Normally you shouldn't encounter this status at all unless you retrieve message data while the incoming SMS is still being processed.
