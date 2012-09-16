@@ -63,8 +63,10 @@ If no response will be received from you or the response will be incorrect, the 
 
 ## SMS charging
 After the response text has been sent to the user and the operator has attempted to charge the user’s account we receive the status information. The address you have speci!ed to pass this information to will receive an HTTP POST request with these parameters:
+
 * `ID`: SMS identi!er that was speci!ed in the original request (see above)
 * `Status`: [[SMS charge status|SMS charging status]]
+
 ￼
 ## Additional information
 
