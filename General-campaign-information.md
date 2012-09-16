@@ -1,8 +1,8 @@
 See [[Making API calls]] about making requests to the API.
 
-The section name for campaign information is `Info` and so far it has only one operation:
+This section has only one operation:
 
-## Get
+## Info:Get
 
 **Get** retrieves general data about the campaign itself.
 
