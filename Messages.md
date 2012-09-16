@@ -34,7 +34,7 @@ Returns an associative array with campaign data:
     * `string Operator` [[Mobile operator code|Mobile operator codes]]
     * `int Charge` What the user was charged for (in smaller units, e.g., euro cents or Latvian santims)
     * `string Currency` Currency code for the charged amount
-    * `string Status` Message status, i.e., charged, response sent, etc. Listed below
+    * `string Status` [[Message status, i.e., charged, response sent, etc.|SMS charging status]]
 * Also the campaign variables are added on to this array. (The same variables that can be retrieved with [[Info:Get|General campaign information]]
 
 ### PHP example
