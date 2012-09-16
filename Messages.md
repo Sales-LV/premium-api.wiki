@@ -10,9 +10,9 @@ The code in parentheses is the message type as returned by `Messages:Get` or `Me
 
 Normally most campaigns only use SMS and/or API messages.
 
-The section name for API requests is `Messages` and there are currently two operations available:
+There are currently two operations available:
 
-## Get
+## Messages:Get
 
 **Get** retrieves a single message by its identifier
 
@@ -67,7 +67,7 @@ Outputs:
         [ReceiptUnique] => 321/987
     )
 
-## List
+## Messages:List
 
 **List** returns a list of messages
 
