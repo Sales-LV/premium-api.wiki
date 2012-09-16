@@ -2,9 +2,11 @@ See [[Making API calls]] about making requests to the API.
 
 Messages are the lifeblood of the Premium service. Every incoming SMS message or registration from a website (coming in through this very same API) is stored as a Message in Premium. Currently there are three kinds of messages:
 
-**SMS** - these messages are sent from users' mobile phones as SMS and they have more data than others - message tariff, whether the user was charged for it, what he was charged, raw incoming SMS text, the response that the user received, etc.  
-**API** - these are messages submitted via API from any external system or website.  
-**OPER** - these messages do not much differ from API messages but they were submitted manually by call center  operators.
+* SMS messages (`SMS`) - these messages are sent from users' mobile phones as SMS and they have more data than others - message tariff, whether the user was charged for it, what he was charged, raw incoming SMS text, the response that the user received, etc.  
+* Messages submitted via API (`API`) - these are messages submitted via API from any external system or website.  
+* Messages entered by call center operators (`OPER`) - these messages do not much differ from API messages but they were submitted manually by call center  operators.
+
+The code in parentheses is the message type as returned by `Messages:Get` or `Messages:List`, or any other operation for that matter.
 
 Normally most campaigns only use SMS and/or API messages.
 
@@ -75,3 +77,110 @@ Required parameters:
 * `array Filter1` Filtering parameters, JSON-encoded
 * `array Filter2` Filtering parameters, JSON-encoded, optional
 * `int Offset`, optional
+
+The two arrays are what's used for filtering messages. A number of parameters, listed below, can be set here to filter messages by. The array keys should be parameter names and values should be the respective values to filter by. The parameters that can be given are:
+* `int ID` Message ID
+* `string Phone` Phone number associated with the message
+* `string Time` Time when message was submitted. An attempt is made to parse various date and time formats, however, to avoid any ambiguity, ISO 8601 formatted datetime is recommended (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS+TZ`, e.g., *2012-10-18* or *2012-12-21T13:41:59+02:00*)
+* `bool Error` To indicate filtering by message errors. If True/1, only erroneous messages are returned, if False/0, only correct messages are returned. If not given, all messages are returned.
+* `string Operator` [[Mobile operator code|Mobile operator codes]]
+* `string Reference` Reference identifier for API-submitted messages (see Messages:Add about setting the reference ID).
+* `string` Any other campaign variables (see [[Info:Get|General campaign information]] for a more detailed explanation)
+
+If you need to retrieve multiple messages with different values to filter by, you can use an array of values, for example:
+
+    URL: https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Messages:List
+    Method: POST
+    Request body*: Filter1={"ID":[123,124,129]}
+    The resulting response will contain messages with the IDs 123, 124 and 129.
+
+*URL-encoding of values is not done intentionally, otherwise the example would be unreadable. In real life, however, it would make the request invalid.*
+
+The reason for the second array is to allow filtering messages by value ranges - the value with the same name should be present in both arrays, one should be the lowest value, other should be the highest value. For example:
+
+    URL: https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Messages:List
+    Method: POST
+    Request body: Filter1={"ID":[123]}&Filter2={"ID":[319]}
+    The resulting response will contain messages with the IDs between 123 and 319.
+
+For performance reasons the returned message lists are limited to up to 1000 messages, hence the `Offset` parameter. If, for example, you have 9000 messages in your campaign, you can first make a request without specifying `Offset` or setting it to 0. For the next request you should set it to 1000, then 2000, etc. until no data is returned or the amount of returned messages is lower than 1000.
+
+The returned data is an array containing messages in the structure that is described above in Messages:Get.
+
+
+### PHP example
+#### Retrieving a list of messages with specific identifiers
+    $API = new PremiumAPI('1234567890abcdef', 'demo');
+    $Messages = $API -> Messages_List(array(
+        'Reference' => array(123, 124, 129)
+    ));
+    print_r($Messages);
+
+Outputs:
+
+    Array
+    (
+        0 => Array
+        (
+            [ID] => 9918178
+            [Reference] => 123
+            ...
+        )
+        1 => Array
+        (
+            [ID] => 9918183
+            [Reference] => 124
+            ...
+        )
+        2 => Array
+        (
+            [ID] => 9918192
+            [Reference] => 129
+            ...
+        )
+    )
+
+The output content is contracted for readability but the real array structure will be the same as in Messages:Get above.
+
+#### Retrieving a list of messages submitted within a given amount of time
+    $API = new PremiumAPI('1234567890abcdef', 'demo');
+    $Messages = $API -> Messages_List(array(
+        'Time' => '2012-10-14'
+    ),
+    array
+    (
+        'Time' => '2012-10-16'
+    ));
+    print_r($Messages);
+
+Outputs:
+
+    Array
+    (
+        [0] => Array
+        (
+            [ID] => 9918178
+            [Time] => 2012-10-14T11:46:04+03:00
+            ...
+        )
+        [1] => Array
+        (
+            [ID] => 9918179
+            [Time] => 2012-10-14T19:02:55+03:00
+            ...
+        )
+        [2] => Array
+        (
+            [ID] => 9918182
+            [Time] => 2012-10-15T09:16:09+03:00
+            ...
+        )
+        [3] => Array
+        (
+            [ID] => 9918195
+            [Time] => 2012-10-15T23:12:46+03:00
+            ...
+        )
+    )
+
+The output content is contracted for readability but the real array structure will be the same as in Messages:Get above.
