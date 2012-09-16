@@ -24,6 +24,7 @@ Required parameters:
 Returns an associative array with campaign data:
 * `int ID` Message ID
 * `string Time` Time when message was received (ISO 8601 formatted datetime)
+* `string Reference` Reference identifier that was submitted through the API along with the message (for example, you could save the message on your side, then submit it to us via the API and add this identifier. That way you can later retrieve message data from us with the same identifier that you used in your system)
 * `string Phone` Phone number associated with the message (the number that a SMS was sent from or the number that was submitted from a website alongside other data)
 * `string Type` Message type, one of SMS, API or OPER (see above)
 * `bool Error` Indicates if there was any error with the message
