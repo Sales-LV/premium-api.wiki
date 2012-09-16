@@ -55,3 +55,8 @@ In addition to these error codes, the HTTP status code will indicate an error as
         // Request successful
         print_r($Info);
     }
+
+### About date and time values
+
+Everywhere where dates and times figure in this API, it is recommended to use [ISO 8601 date and time formats](http://en.wikipedia.org/wiki/ISO_8601), e.g., `YYYY-MM-DD` and the like. We do try to parse different date and time formats but with other formats some values might be too ambiguous.  
+In every place where dates and times are returned from Premium, they are ISO-8601-formatted.
