@@ -2,6 +2,7 @@ This service is usually used to implement charging for some service via SMS. The
 
 ## How does SMS processing work?
 The usual process is this:
+
 1. User sends a SMS message from their phone.
 2. Operator receives the message and passes it on to us and we do the preliminary
 processing of the message.
@@ -29,6 +30,7 @@ A table that must be filled with this data is added to our agreement as an appen
 ## Necessary steps before using this service:
 
 To begin using the service we must sign an agreement and you must inform us about:
+
 1. HTTP address to use to give you incoming SMS messages, e.g., http://www.example.com/sms.php;
 2. HTTP address to use to give you charging status messages, e.g., http:// www.example.com/sms_status.php.
 3. Information about the SMS service as required in the appendix to the agreement
@@ -62,7 +64,7 @@ If no response will be received from you or the response will be incorrect, the 
 ## SMS charging
 After the response text has been sent to the user and the operator has attempted to charge the user’s account we receive the status information. The address you have speci!ed to pass this information to will receive an HTTP POST request with these parameters:
 * `ID`: SMS identi!er that was speci!ed in the original request (see above)
-* `Status`: SMS charge status, one of these values:
+* `Status`: [[SMS charge status|SMS charging status]]
 ￼
 ## Additional information
 
