@@ -37,7 +37,7 @@ To begin using the service we must sign an agreement and you must inform us abou
 
 ## Incoming SMS processing
 
-Upon receiving a message, we make a HTTP POST request to the address you have speci!ed with these parameters:
+Upon receiving a message, we make a HTTP POST request to the address you have specified with these parameters:
 * `Phone`: phone number
 * `Operator`: [[Mobile operator code|Mobile operator codes]]
 * `Message`: Full content of the received message
@@ -55,18 +55,18 @@ Upon receiving the above HTTP POST request your application must respond with re
 
 The response message is mandatory unless the message is free to the end user (i.e., the charge amount is 0)
 Possible amounts to charge are: 0, 5, 10, 15, 20, 25, 30, 35, 45, 50, 60, 75, 95, 100, 125, 150, 200, 250, 300. In case the amount is not specified or the value is not one of the above, it is assumed to be 0.
-Response text must contain only characters speci!ed in the [standard GSM alphabet](http://en.wikipedia.org/wiki/GSM_03.38). In case your application outputs other symbols, they will be substituted to the closest possible characters in the GSM alphabet, e.g., Ā => A, ž => z, э => e, и => i, etc. Other symbols that cannot be transposed will be omitted. Also, as the length of a standard one-part SMS is 160 characters, the remaining text will be cut off if it is too long.
+Response text must contain only characters specified in the [standard GSM alphabet](http://en.wikipedia.org/wiki/GSM_03.38). In case your application outputs other symbols, they will be substituted to the closest possible characters in the GSM alphabet, e.g., Ā => A, ž => z, э => e, и => i, etc. Other symbols that cannot be transposed will be omitted. Also, as the length of a standard one-part SMS is 160 characters, the remaining text will be cut off if it is too long.
 
 It is also possible to specify binary content for the SMS message. In this case it must be output hex-encoded and the maximum length is 140 bytes (280 hex digits). To indicate that the content is binary, you must set another HTTP header called `X-Premium-Binary` that must be set to 1 (the digit one, to indicate “True”).
 
-If no response will be received from you or the response will be incorrect, the same request will be made up to 11 times, with increased time interval each time – !rst, 4 minutes, then 9, then 16, 25, 36, 49, 64, 81, 100 and 121 minutes.
+If no response will be received from you or the response will be incorrect, the same request will be made up to 11 times, with increased time interval each time – first, 4 minutes, then 9, then 16, 25, 36, 49, 64, 81, 100 and 121 minutes.
 
 ## SMS charging
-After the response text has been sent to the user and the operator has attempted to charge the user’s account we receive the status information. The address you have speci!ed to pass this information to will receive an HTTP POST request with these parameters:
+After the response text has been sent to the user and the operator has attempted to charge the user’s account we receive the status information. The address you have specified to pass this information to will receive an HTTP POST request with these parameters:
 
-* `ID`: SMS identi!er that was speci!ed in the original request (see above)
+* `ID`: SMS identifier that was specified in the original request (see above)
 * `Status`: [[SMS charge status|SMS charging status]]
 
-￼## Additional information
+## Additional information
 
 Besides the SMS data exchange between our applications you can also access our application where you can log in and see an overview about all of the received SMS messages as well as detailed reports about each and every one SMS received. The same data can also be retrieved [with this API](https://github.com/Sales-LV/premium-api/wiki/Messages).
