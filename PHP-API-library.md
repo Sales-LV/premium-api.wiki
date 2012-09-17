@@ -1,4 +1,4 @@
-PHP client library can be found in `lib/php/premium-api.php` [https://github.com/Sales-LV/premium-api](here). A limited usage example is provided in `lib/php/example.php`.
+PHP client library can be found in `lib/php/premium-api.php` [here](https://github.com/Sales-LV/premium-api). A limited usage example is provided in `lib/php/example.php`.
 
 ## Requirements:
 * [PHP 5.2 or newer](http://www.php.net/)
