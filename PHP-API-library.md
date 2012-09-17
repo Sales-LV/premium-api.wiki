@@ -29,3 +29,49 @@ After all that you can use the object's methods to retrieve data from Premium:
 
 ### [[Statistics]]
 * `array Statistics_General()` Retrieves general campaign statistics and aggregate data
+
+### Error handling
+After any API call you can check object properties `int ErrNo` and `int Error` for errors - `ErrNo` will contain error code (as described in [[Making API calls]]) and Error will contain a human readable error description with more details.
+
+    $Premium -> Info_Get();
+    if ($Premium -> ErrNo)
+    {
+        // An error has occured
+        echo 'Error #'.$Premium -> ErrNo.': '.$Premium -> Error;
+    }
+    else
+    {
+        // Everything's fine, proceed
+    }
+
+### Debug information
+You can retrieve some debug information by reading the value of the `Debug` property. For example:
+
+    $Premium -> Info_Get();
+    print_r($Premium -> Debug);
+
+Outputs:
+
+    Array
+    (
+        [LastHTTPRequest] => Array
+        (
+            [URL] => https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Info:Get
+            [Request] => 
+            [Response] => Array
+            (
+                [Headers] => Array
+                (
+                    [Response Code] => 200
+                    [Response Status] => OK
+                    [Date] => Mon, 17 Sep 2012 14:18:28 GMT
+                    [Content-Type] => text/html; charset=utf-8
+                    ...
+                )
+                [Body] => {"Title":"Demo loterija" ... }
+            )
+            [Method] => GET
+           )
+    )
+
+*The returned content in the example is contracted for readability*
