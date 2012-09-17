@@ -36,7 +36,7 @@ Returns an associative array with campaign data:
     * `int Charge` What the user was charged for (in smaller units, e.g., euro cents or Latvian santims)
     * `string Currency` Currency code for the charged amount
     * `string Status` [[Message status, i.e., charged, response sent, etc.|SMS charging status]]
-* Also the campaign variables are added on to this array. (The same variables that can be retrieved with [[Info:Get|General campaign information]]
+* Also the campaign variables are added on to this array. (The same variables that can be retrieved with [[Info:Get|General campaign information]]). More on campaign variables can be found [[here|Campaign variables]].
 
 ### PHP example
 
@@ -86,7 +86,7 @@ The two arrays are what's used for filtering messages. A number of parameters, l
 * `bool Error` To indicate filtering by message errors. If True/1, only erroneous messages are returned, if False/0, only correct messages are returned. If not given, all messages are returned.
 * `string Operator` [[Mobile operator code|Mobile operator codes]]
 * `string Reference` Reference identifier for API-submitted messages (see Messages:Add about setting the reference ID).
-* `string` Any other campaign variables (see [[Info:Get|General campaign information]] for a more detailed explanation)
+* `string` Any other campaign variables (see [[Info:Get|General campaign information]] for a more detailed explanation). More on campaign variables can be found [[here|Campaign variables]].
 
 If you need to retrieve multiple messages with different values to filter by, you can use an array of values, for example:
 
