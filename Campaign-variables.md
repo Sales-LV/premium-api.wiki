@@ -5,6 +5,7 @@ The list mentions all of the possible variables, however, most campaigns use onl
 The names of the variables used in a campaign can be retrieved via [[Info:Get|General campaign information]]. These are the same variable names that can be used for retrieving or creating [[Messages]].
 
 Possible variables are:
+
 ### Campaign data
 * `Receipt` Receipt number that is being registered.
 * `ReceiptUnique` Also a receipt number but in this case a uniqueness constraint is enforced. I.e., you cannot successfully register two identical receipt numbers.
@@ -15,22 +16,27 @@ Possible variables are:
 * `Answer` Answer to a contest question
 * `Prizes` For campaigns where registration to a specific prize is necessary, you can give the prize identifier here. In case of multiple prizes you can submit comma-separated values, e.g., `41282,41287,41288`
 * `Language` Language code for the registration
+
 ### Personal data
 * `FirstName` First name
 * `LastName` Last name (if there is no last name or you have only one value for the name, for example, when there is only one form field for name, the name must be submitted as `FirstName`.
 * `Age` Age of the person
 * `Birthday` Birthday date
+
 ### Contact information
 * `Phone` Phone number
 * `Mail` Email address
+
 ### Address
 * `City` City
 * `Address`  Address
 * `Postal` Postal code/ZIP
+
 ### Subscription to receive future updates (email newsletters, etc.)
 * `Subscribe` General subscribing to news
 * `SubscribePhone` To subscribe only the phone number, for example, for SMS updates.
 * `SubscribeMail` To subscribe only for email updates
+
 ### Social networks
 * `Facebook` Link to Facebook profile (or Facebook profile identifier)
 * `Twitter` Twitter profile name
