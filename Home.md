@@ -29,6 +29,6 @@ Client libraries
 ----------------
 * [[PHP|PHP API library]]
 
-For more questions and support
+Questions, feedback and support
 ------------------------------
-please write to support@sales.lv
+Please write to support@sales.lv with any feedback, questions or suggestions that might arise.
