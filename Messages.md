@@ -92,7 +92,7 @@ If you need to retrieve multiple messages with different values to filter by, yo
 
     URL: https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Messages:List
     Method: POST
-    Request body*: Filter1={"ID":[123,124,129]}
+    Request body: Filter1={"ID":[123,124,129]}
     The resulting response will contain messages with the IDs 123, 124 and 129.
 
 *URL-encoding of values is not done intentionally, otherwise the example would be unreadable. In real life, however, it would make the request invalid.*
