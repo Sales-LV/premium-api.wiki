@@ -30,6 +30,11 @@ Returns an associative array with statistics data:
     * `Weekends` Average message counts per day during weekends (Saturday and Sunday)
 
     Here, too, each of these elements is an associative array with `SMS`, `API`, `OPER` message counts, as well as `Total` for average value over all message types.
+* `array Genders` Gender counts for participants in campaigns they can be determined:
+    * `int Male`
+    * `int Female`
+
+    The number returned is participant (end user) count, not message count. By default messages are recognized to be from the same participant by their phone number, although it is possible to set a different variable if necessary.
 
 ### PHP example
 
@@ -96,5 +101,10 @@ Outputs:
                 [OPER] => 0
                 [Total] => 0.79
             )
+        )
+        [Genders] => Array
+        (
+            [Male] => 12
+            [Female] => 17
         )
     )
