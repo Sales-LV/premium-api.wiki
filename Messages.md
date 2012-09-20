@@ -10,7 +10,43 @@ The code in parentheses is the message type as returned by `Messages:Get` or `Me
 
 Normally most campaigns only use SMS and/or API messages.
 
-There are currently two operations available:
+There are currently three operations available:
+
+## Messages:Create
+
+This message can be used to submit a new message to Premium
+Example URL: `https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Messages:Create`  
+HTTP method: `POST`  
+Required parameters:  
+* `string` Any of the [[campaign variables|Campaign variables]] defined for this campaign
+* `string IP` end user IP address
+* `string Phone` Phone number submitted with the data. (Normally participants are recognized by their phone numbers but in specific cases another variable can be used for that)
+
+Returns an associative array with data about the message
+* `int ID` Message identifier
+
+In addition to the ID, you should check the [[error code|Error codes]] and error message because even messages with errors are saved unless it's impossible. For example, the error code could indicate that the message was submitted after the campaign has ended but the message is still saved and visible in the Premium application but it is marked as having an error.
+See the [[error code|Error codes]] page for possible error values.
+
+### PHP example
+
+    $API = new PremiumAPI('1234567890abcdef', 'demo');
+    $Message = $API -> Messages_Create(array(
+        'FirstName' => 'George',
+        'LastName' => 'Brown',
+        'ReceiptUnique' => '321/654',
+        'Phone' => '37121234567'
+    ));
+    print_r($Message);
+
+Outputs:
+
+    Array
+    (
+        [ID] => 8910292
+        [ErrNo] => 13
+        [Error] => Campaign has not yet started, please try later.
+    )
 
 ## Messages:Get
 
