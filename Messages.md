@@ -15,6 +15,7 @@ There are currently three operations available:
 ## Messages:Create
 
 This message can be used to submit a new message to Premium
+
 Example URL: `https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Messages:Create`  
 HTTP method: `POST`  
 Required parameters:  
