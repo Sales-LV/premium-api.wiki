@@ -7,7 +7,7 @@ Examples of most common tasks
 
 ### Lottery registration
 
-PHP example
+#### PHP example
 
     // Instantiating the object
     $API = new PremiumAPI('1234567890abcdef', 'demo');
@@ -33,3 +33,5 @@ PHP example
         // Everything's ok
         print_r($Message);
     }
+
+Other error codes can be found [[here|Error codes]].
