@@ -4,6 +4,10 @@ This is a simple HTTP API where data is requested or manipulated with HTTP reque
 
 Once you've signed up for the Premium service, you'll be provided with an API key and a campaign code (these will be necessary for making API calls).
 
+[[Quick start guide]]
+---------------------
+The guide has a quick overview of the API and has an examples of the most common tasks you might use this API for.
+
 [[Making API calls]]
 --------------------
 This page describes the general information about making any API call and common errors.
