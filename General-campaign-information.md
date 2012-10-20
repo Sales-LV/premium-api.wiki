@@ -6,7 +6,7 @@ This section has only one operation:
 
 **Get** retrieves general data about the campaign itself.
 
-Example URL: `https://premium.sales.lv/API:1.0/Key:1234567890abcdef/Code:demo/Info:Get`  
+Example URL: `https://premium.sales.lv/API:1.0:json/Key:1234567890abcdef/Code:demo/Info:Get` or `https://premium.sales.lv/API:1.0:xml/Key:1234567890abcdef/Code:demo/Info:Get`  
 HTTP method: `GET`  
 No parameters required.
 
@@ -37,6 +37,56 @@ Returns an associative array with campaign data:
 #### Notes:
 
 * Due to local regulations, if the user will be charged for the SMS message, a notification about message price may be prepended or appended to the response text. This part of the text is added automatically and does not appear in the response texts given here.
+
+### XML example
+
+    URL: https://premium.sales.lv/API:1.0:json/Key:1234567890abcdef/Code:demo/Info:Get
+
+Returns:
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <Premium>
+        <Title><![CDATA[Demo lottery]]></Title>
+        <ID>223</ID>
+        <Code><![CDATA[demo]]></Code>
+        <StartTime><![CDATA[2012-02-02T00:00:00+02:00]]></StartTime>
+        <EndTime><![CDATA[2012-03-20T00:00:00+02:00]]></EndTime>
+        <Archive></Archive>
+        <SMS>
+            <Keyword><![CDATA[demo]]></Keyword>
+            <ShortCode>1838</ShortCode>
+            <Country><![CDATA[LV]]></Country>
+            <Response>
+                <Before>
+                    <Tariff>0</Tariff>
+                    <Currency><![CDATA[LVL]]></Currency>
+                    <Text><![CDATA[Campaign has not yet started, please try later]]></Text>
+                </Before>
+                <During>
+                    <Tariff>0</Tariff>
+                    <Currency><![CDATA[LVL]]></Currency>
+                    <Text><![CDATA[Thank you for registering!]]></Text>
+                </During>
+                <After>
+                    <Tariff>0</Tariff>
+                    <Currency><![CDATA[LVL]]></Currency>
+                    <Text><![CDATA[Sorry, the campaign is already over. Better luck next time!]]></Text>
+                </After>
+                <Error>
+                    <Tariff>0</Tariff>
+                    <Currency><![CDATA[LVL]]></Currency>
+                    <Text><![CDATA[Message incorrect, it should be "Demo First name Last name Receipt number"]]></Text>
+                </Error>
+            </Response>
+        </SMS>
+        <Variables>
+            <Variable><![CDATA[Phone]]></Variable>
+            <Variable><![CDATA[FirstName]]></Variable>
+            <Variable><![CDATA[LastName]]></Variable>
+            <Variable><![CDATA[ReceiptUnique]]></Variable>
+            <Variable><![CDATA[IP]]></Variable>
+        </Variables>
+    </Premium>
 
 ### PHP example
 
@@ -83,7 +133,7 @@ Outputs:
                 (
                     [Tariff] => 0
                     [Currency] => LVL
-                    [Text] => Message incorrect, it should be "Loto First name Last name Receipt number"
+                    [Text] => Message incorrect, it should be "Demo First name Last name Receipt number"
                 )
             )
         )
