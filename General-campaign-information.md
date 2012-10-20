@@ -40,9 +40,11 @@ Returns an associative array with campaign data:
 
 ### XML example
 
-    URL: https://premium.sales.lv/API:1.0:json/Key:1234567890abcdef/Code:demo/Info:Get
+Request:
 
-Returns:
+    URL: https://premium.sales.lv/API:1.0:xml/Key:1234567890abcdef/Code:demo/Info:Get
+
+Response:
 
     <?xml version="1.0" encoding="utf-8"?>
     <Premium>
