@@ -12,6 +12,8 @@ These are common error codes that could be returned for any API call. Some other
 * 9 - ERROR_INSUFFICIENT_PARAMETERS: Request does not have required parameters.
 * 10 - ERROR_FORBIDDEN: The attempted operation is not permitted for this API account.
 * 15 - ERROR_COULDNT_SAVE: Premium cannot save submitted data for some reason. Most likely this is a problem on our side so I'd suggest contacting support if everything is correct on your side and still such errors occur.
+* 16 - ERROR_INVALID_API_VERSION: The API version specified in the URL (for example, "1.0") doesn't exist
+* 17 - ERROR_INVALID_DATA_FORMAT: The data format specified in the URL is invalid (currently the only possible values are XML or JSON)
 
 ### Message errors
 
