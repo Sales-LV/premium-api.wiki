@@ -25,9 +25,9 @@ Messages are what Premium is built around - these are SMS messages for SMS campa
 ### [[Statistics]]
 Various statistics and aggregate data about the campaign.
 
-[[SMS handling by your application|SMS API]]
+[[Incoming SMS handling by your application|SMS API]]
 --------------------------------------------
-This is a somewhat disjointed part of the API as in that all of the above deals with data retrieval from Premium and adding your own data to it. The SMS API, however, allows you to hook up to Premium to receive and handle incoming SMS messages in your application. The SMS handling happens live - if you're using this API, the processing logic must be implemented on your side. We pass the message to you, you parse it, decide on the response and what amount should be charged and we send the response message back to the user. Later you are notified about charge status.
+This is a somewhat disjointed part of the API as in that all of the above deals with data retrieval from Premium and adding your own data to it. The SMS API, however, allows you to hook up to Premium to receive and handle incoming SMS messages in your application. The SMS data exchange happens live - if you're using this API, the processing logic must be implemented on your side. We pass the message to you, you parse it, decide on the response and what amount should be charged and we send the response message back to the user. Once we receive charge status, you are notified about that, too.
 
 [[Client libraries]]
 ----------------
