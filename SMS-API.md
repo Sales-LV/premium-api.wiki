@@ -53,13 +53,14 @@ Upon receiving the above HTTP POST request your application must respond with re
     echo 'Thank you, your message has been received!';
     ?>
 
-The response message is mandatory unless the message is free to the end user (i.e., the charge amount is 0)
-Possible amounts to charge are: 0, 5, 10, 15, 20, 25, 30, 35, 45, 50, 60, 75, 95, 100, 125, 150, 200, 250, 300. In case the amount is not specified or the value is not one of the above, it is assumed to be 0.
-Response text must contain only characters specified in the [standard GSM alphabet](http://en.wikipedia.org/wiki/GSM_03.38). In case your application outputs other symbols, they will be substituted to the closest possible characters in the GSM alphabet, e.g., Ā => A, ž => z, э => e, и => i, etc. Other symbols that cannot be transposed will be omitted. Also, as the length of a standard one-part SMS is 160 characters, the remaining text will be cut off if it is too long.
+The response message is mandatory if you wish to charge anything for it to the end user (i.e., the charge amount is not 0.) Possible amounts to charge are: 0, 5, 10, 15, 20, 25, 30, 35, 45, 50, 60, 75, 95, 100, 125, 150, 200, 250, 300. In case the amount is not specified or the value is not one of the above, it is assumed to be 0.
+Response text must contain only characters specified in the [standard GSM alphabet](http://en.wikipedia.org/wiki/GSM_03.38). In case your application outputs other symbols, they will be substituted to the closest possible characters in the GSM alphabet, e.g., Ā => A, ž => z, э => e, и => i, etc. Other symbols that cannot be transposed will be omitted. Also, as the length of a standard one-part SMS is 160 characters, the remaining text will be cut off if it is too long. Due to local regulations in some countries message text must contain a notice about message price, which will effectively shorten the available response message length.
+
+You can leave the response text empty if you don't need to respond to the message immediately or if you plan on responding otherwise, for example, via email. However, in such case you will not be able to charge the user for any kind of money.
 
 It is also possible to specify binary content for the SMS message. In this case it must be output hex-encoded and the maximum length is 140 bytes (280 hex digits). To indicate that the content is binary, you must set another HTTP header called `X-Premium-Binary` that must be set to 1 (the digit one, to indicate “True”).
 
-If no response will be received from you or the response will be incorrect, the same request will be made up to 11 times, with increased time interval each time – first, 4 minutes, then 9, then 16, 25, 36, 49, 64, 81, 100 and 121 minutes.
+If no response (as in a request timeout, not just empty response body) will be received from you or the response will be incorrect, the same request will be made up to 10 times, with the time interval increasing by 5 minutes each time – first, 5 minutes, then 10, then 15, 25, 30, 35, 40, 45 and 50 minutes. After that no more requests will be made for this message.
 
 ## SMS charging
 After the response text has been sent to the user and the operator has attempted to charge the user’s account we receive the status information. The address you have specified to pass this information to will receive an HTTP POST request with these parameters:
