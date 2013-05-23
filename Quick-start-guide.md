@@ -9,15 +9,18 @@ Examples of most common tasks
 
 #### PHP example
 
-    // Instantiating the object
+    // Instantiating the object with the given API key and campaign code
+    //   $API = new PremiumAPI(APIKey, CampaignCode);
     $API = new PremiumAPI('1234567890abcdef', 'demo');
-    // Submitting the message
+
+    // Submitting the registration
     $Message = $API -> Messages_Create(array(
         'FirstName' => 'George',
         'LastName' => 'Brown',
         'ReceiptUnique' => '321/654',
         'Phone' => '37121234567'
     ));
+
     // Checking for registration errors
     if ($API -> ErrNo == PremiumAPI::ERROR_BEFORE_CAMPAIGN_START)
     {
@@ -33,5 +36,10 @@ Examples of most common tasks
         // Everything's ok
         print_r($Message);
     }
+    else
+    {
+        echo 'Something went wrong with the registration';
+    }
 
+The array in the `Messages_Create` call should contain the relevant [[variables|Campaign variables]] for the campaign.  
 Other error codes can be found [[here|Error codes]].
