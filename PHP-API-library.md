@@ -24,6 +24,7 @@ After all that you can use the object's methods to retrieve data from Premium:
 * `array Info_Get()` Retrieves an array with general campaign information, no parameters required.
 
 ### [[Messages]]
+* `int Messages_Create(array Parameters)` Creates a message with the given values.
 * `array Messages_Get(int ID)` Retrieves a single message by ID. The structure is described in the [[Messages]] page.
 * `array Messages_List(array Filter1, [array Filter2 = null, [int Offset = 0]])` Retrieves a number of messages filtered by the given parameters at the given offset of the list
 
