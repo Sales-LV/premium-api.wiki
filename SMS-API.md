@@ -1,4 +1,4 @@
-This service is usually used to implement charging for some service via SMS. The SMS messages are called *Premium* messages because they can be charged at various rates between 0 and LVL 3 (incl. VAT). However, it is also possible to process SMS messages that don’t cost anything to the user or the price is the minimum allowed by the operator, e.g., LVL 0.05, to cover the service costs.
+This service is usually used to implement charging for some service via SMS. The SMS messages are called *Premium* messages because they can be charged at various rates between 0 and EUR 4.27 (incl. VAT). However, it is also possible to process SMS messages that don’t cost anything to the user or the price is the minimum allowed by the operator, e.g., EUR 0.05, to cover the service costs.
 
 ## How does SMS processing work?
 The usual process is this:
@@ -44,7 +44,7 @@ Upon receiving a message, we make a HTTP POST request to the address you have sp
 * `ID`: SMS identifier. This number will also be used when charging status information will be passed to you. It can also be used later to retrieve information about the message via the [other parts of this API](https://github.com/Sales-LV/premium-api/wiki/Messages).
 
 ## Response text and charge amount
-Upon receiving the above HTTP POST request your application must respond with response text and the amount the user should be charged for. Response text should be simply output in response body and the charge amount should be set as an HTTP header called `X-Premium-Price`. Charge amount should be specified in santims, e.g., for a LVL 0.35 charge the amount should be 35 but for a LVL 2.50 charge it should be 250.
+Upon receiving the above HTTP POST request your application must respond with response text and the amount the user should be charged for. Response text should be simply output in response body and the charge amount should be set as an HTTP header called `X-Premium-Price`. Charge amount should be specified in cents, e.g., for a EUR 0.35 charge the amount should be 35 but for a EUR 2.50 charge it should be 250.
 ￼￼￼￼
 ### PHP code example
     <?php
