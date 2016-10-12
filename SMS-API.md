@@ -21,10 +21,7 @@ It is possible to provide this service to Lithuanian and Estonian mobile phone u
 ## Specific details that should be taken into account
 
 To avoid confusion arising from nuances how operators are processing these messages, you should know:
-* Bite clients have to agree to using this service by giving a confirmation to a warning about service price after they have sent the message. (After they send a premium SMS message, they receive a notification and have to press “* 1” to agree.) As a result there is a slightly higher proportion of uncharged messages among Bite users.
-* As of fall 2010 Tele2 started to exert more control on premium-priced SMS services (mostly on subscription services) and other operators followed soon after. Because of that the operators must be notified about new services that are being provided, i.e., they must be notified about service short code, keyword in the SMS message as well as contact information and where more detailed description can be found. This information actually serves a valuable purpose as that is what the operators’ front line staff can use to handle
-user complaints and if all information is current, it is very rare that an issue is raised further from the operator.  
-A table that must be filled with this data is added to our agreement as an appendix.
+* As of fall 2010 Tele2 started to exert more control on premium-priced SMS services (mostly on subscription services) and other operators followed soon after. Because of that the operators must be notified about new services that are being provided, i.e., they must be notified about service short code, keyword in the SMS message as well as contact information and where more detailed description can be found. This information actually serves a valuable purpose as that is what the operators’ front line staff can use to handle user complaints and if all information is current, it is very rare that an issue is raised further from the operator. A table that must be filled with this data is added to our agreement as an appendix.
 * Because of laws and regulations, in case the end user is charged of the SMS message, for some countries the price of the message must be specified in the message itself, for the benefit of the consumer. This effectively shortens the available response text to 119 characters, instead of the standard 160 characters. This rule does not apply to free-of-charge messages.
 
 ## Necessary steps before using this service:
@@ -48,6 +45,17 @@ Upon receiving the above HTTP POST request your application must respond with re
 ￼￼￼￼
 ### PHP code example
     <?php
+    print_r($_POST);
+    /*
+        Array
+        (
+            [Phone] => 3712XXXXXXX
+            [Operator] => L
+            [Message] => Hello, world
+            [ID] => 123456
+        )
+    */
+
     // ... after SMS processing ...
     header('X-Premium-Price: 35');
     echo 'Thank you, your message has been received!';
@@ -67,6 +75,16 @@ After the response text has been sent to the user and the operator has attempted
 
 * `ID`: SMS identifier that was specified in the original request (see above)
 * `Status`: [[SMS charge status|SMS charging status]]
+
+    <?php
+    print_r($_POST);
+    /*
+        Array
+        (
+            [ID] => 123456
+            [Status] => Delivered
+        )
+    */
 
 ## Additional information
 
