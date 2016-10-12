@@ -59,7 +59,6 @@ Upon receiving the above HTTP POST request your application must respond with re
     // ... after SMS processing ...
     header('X-Premium-Price: 35');
     echo 'Thank you, your message has been received!';
-    ?>
 
 The response message is mandatory if you wish to charge anything for it to the end user (i.e., the charge amount is not 0.) Possible amounts to charge are: 0, 5, 10, 15, 20, 25, 30, 35, 45, 50, 60, 75, 95, 100, 125, 150, 200, 250, 300. In case the amount is not specified or the value is not one of the above, it is assumed to be 0.
 Response text must contain only characters specified in the [standard GSM alphabet](http://en.wikipedia.org/wiki/GSM_03.38). In case your application outputs other symbols, they will be substituted to the closest possible characters in the GSM alphabet, e.g., Ā => A, ž => z, э => e, и => i, etc. Other symbols that cannot be transposed will be omitted. Also, as the length of a standard one-part SMS is 160 characters, the remaining text will be cut off if it is too long. Due to local regulations in some countries message text must contain a notice about message price, which will effectively shorten the available response message length.
@@ -74,8 +73,9 @@ If no response (as in a request timeout, not just empty response body) will be r
 After the response text has been sent to the user and the operator has attempted to charge the user’s account we receive the status information. The address you have specified to pass this information to will receive an HTTP POST request with these parameters:
 
 * `ID`: SMS identifier that was specified in the original request (see above)
-* `Status`: [[SMS charge status|SMS charging status]]
+* `Status`: [[SMS charge status|SMS charging status]]  
 
+### PHP code example
     <?php
     print_r($_POST);
     /*
@@ -85,6 +85,8 @@ After the response text has been sent to the user and the operator has attempted
             [Status] => Delivered
         )
     */
+
+    //.. Do what's necessary with $_POST['ID'] and $_POST['Status']
 
 ## Additional information
 
